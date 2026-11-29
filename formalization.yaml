@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Kelly's Tree Reconstruction Theorem (1957) in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization of Paul J. Kelly's (1957) tree
+    reconstruction theorem: every finite tree on at least three vertices is determined up to
+    isomorphism by its deck of vertex-deleted subgraphs. Matches
+    ReconstructionConjecture.Hypomorphic and
+    ReconstructionConjecture.reconstruction_conjecture.variants.tree from
+    google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/ReconstructionConjecture.lean)
+    verbatim.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C60", "05C05"]
+
+sources:
+  - title: "A congruence theorem for trees"
+    authors:
+      - "Paul J. Kelly"
+    id: "doi:10.2140/pjm.1957.7.961"
+    type: "paper"
+    location: "https://doi.org/10.2140/pjm.1957.7.961"
+    relationship: "formalizes"
+    note: >-
+      Proves that every finite tree with at least three vertices is reconstructible from its
+      deck of vertex-deleted subgraphs (Pacific J. Math. 7, 1957, 961-968). Our formalization
+      gives a self-contained centroid and leaf-deleted card reconstruction proof covering paths,
+      strictly unicentroidal trees, bicentroidal trees, and asymmetric/symmetric half-branch
+      trees.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/ReconstructionConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Matches ReconstructionConjecture.Hypomorphic and
+      ReconstructionConjecture.reconstruction_conjecture.variants.tree verbatim.
+
+status:
+  scope: >-
+    Proves ReconstructionConjecture.reconstruction_conjecture.variants.tree unconditionally
+    without sorry, native_decide, or custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: >-
+        From-scratch Lean 4 formalization under human direction using Gemini 4 Neon via a
+        complete centroid and leaf-deleted card analysis (deck edge/degree/tree invariants,
+        path reconstruction, strict unicentroidal downward branch-size induction, bicentroidal
+        half-tree recovery across all degree pairs via residual cards and stem lengths, and
+        asymmetric/symmetric half-branch recovery); Lean 4.35.0-rc2 packaging, originality
+        audit, and independent verification by Eonwoo Yoo with Gemini 4 Neon.
+      cost:
+        wall_time: "completed on 2026-11-29"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human maintainer supplied the upstream Formal Conjectures statement, enforced strict
+        originality and standard-axiom constraints, and ran independent Lean kernel,
+        leanchecker, and comparator verification.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by Lean 4,
+    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    The theorem declaration ReconstructionConjecture.reconstruction_conjecture.variants.tree
+    and the supporting definition ReconstructionConjecture.Hypomorphic match
+    google-deepmind/formal-conjectures verbatim in namespace and type. No hypotheses were
+    added, strengthened, or weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
+    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "ReconstructionConjecture"
+  statements:
+    - source: "Kelly (1957) / FormalConjectures ReconstructionConjecture.lean"
+      lean: "ReconstructionConjecture.reconstruction_conjecture.variants.tree"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match; proved via centroid and leaf-deleted cards with standard axioms only."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0).
